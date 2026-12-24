@@ -72,13 +72,13 @@ export default defineNuxtConfig({
           })
         },
         {
-          innerHTML: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){document.documentElement.classList.add('is-loading');window.axiomLoadTimeout=setTimeout(()=>{document.documentElement.classList.remove('is-loading','is-revealing');document.querySelectorAll('[data-preloader-lock]').forEach(el=>{el.inert=false;el.removeAttribute('data-preloader-lock')});window.smoothScroll?.start()},8500)}",
+          innerHTML: "if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!location.hash&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){document.documentElement.classList.add('is-loading');window.axiomLoadTimeout=setTimeout(()=>{document.documentElement.classList.remove('is-loading','is-revealing');document.querySelectorAll('[data-preloader-lock]').forEach(el=>{el.inert=false;el.removeAttribute('data-preloader-lock')});window.smoothScroll?.start()},10500)}",
           tagPosition: 'head'
         }
       ],
       style: [
         {
-          innerHTML: 'html.is-loading,html.is-loading body{overflow:hidden!important}#axiom-preloader{display:none}html.is-loading #axiom-preloader,html.is-revealing #axiom-preloader{display:flex;position:fixed;inset:0;background:#101311;z-index:150;color:#f5f5f1}'
+          innerHTML: 'html.is-loading,html.is-loading body,html.is-revealing,html.is-revealing body{overflow:hidden!important}#axiom-preloader{display:none}html.is-loading #axiom-preloader,html.is-revealing #axiom-preloader{display:flex;position:fixed;inset:0;background:#101211;z-index:150;color:#f1f2ed}'
         }
       ]
     }
