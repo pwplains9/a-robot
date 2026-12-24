@@ -1,0 +1,253 @@
+.intro-track {
+  height:500svh;
+  position:relative;
+}
+
+.intro-sticky {
+  height:100svh;
+  position:sticky;
+  top:0;
+  overflow:hidden;
+  background:#101211;
+}
+
+.intro-bg,
+.hero-photo,
+.hero-shade,
+#particle-scene,
+.logo-scene {
+  position:absolute;
+  inset:0;
+}
+
+.intro-bg {
+  background:var(--paper);
+  opacity:0;
+}
+
+.hero-photo {
+  background:url('/hero.png') center/cover no-repeat;
+  will-change:opacity;
+}
+
+.hero-shade {
+  background:linear-gradient(90deg,#0708088f,transparent 80%),linear-gradient(0deg,#070808c6,transparent 53%);
+}
+
+#particle-scene {
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:1;
+}
+
+.hero-text {
+  position:absolute;
+  z-index:4;
+  inset:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  padding:var(--header) var(--pad) 11vh;
+  pointer-events:none;
+}
+
+.hero-overline {
+  font-size:18px;
+  margin-bottom:28px;
+}
+
+.hero-text h1 {
+  font-size:clamp(76px,12vw,195px);
+  line-height:.91;
+  letter-spacing:-.083em;
+  max-width:1000px;
+}
+
+.line {
+  display:block;
+  overflow:hidden;
+  padding-bottom:.13em;
+}
+
+.line+ .line {
+  margin-top:-.12em;
+}
+
+.line>span {
+  display:block;
+  animation:titlein 1.25s var(--ease) both;
+}
+
+.line:nth-child(2)>span {
+  animation-delay:.13s;
+}
+
+@keyframes titlein {
+  from {
+    transform:translateY(125%) skewY(4deg);
+    filter:blur(6px);
+  }
+  to {
+    transform:none;
+    filter:none;
+  }
+}
+
+.hero-description {
+  position:absolute;
+  right:var(--pad);
+  bottom:8%;
+  max-width:340px;
+  font-size:17px;
+  color:#edede8;
+}
+
+.journey-link {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  position:absolute;
+  bottom:8%;
+  left:var(--pad);
+  font-size:14px;
+  pointer-events:auto;
+}
+
+.scroll-ring {
+  border:1px solid #fff8;
+  width:43px;
+  height:43px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  font-size:20px;
+  transition:background .3s,color .3s;
+}
+
+.journey-link:hover .scroll-ring {
+  background:white;
+  color:#111;
+}
+
+.photo-caption {
+  position:absolute;
+  top:calc(var(--header) + 22px);
+  right:var(--pad);
+  font:11px ui-monospace,monospace;
+  letter-spacing:.1em;
+  color:#ffffffa0;
+  z-index:3;
+}
+
+.narrative {
+  position:absolute;
+  z-index:3;
+  font-size:clamp(31px,4.4vw,76px);
+  letter-spacing:-.05em;
+  line-height:1;
+  opacity:0;
+  pointer-events:none;
+}
+
+.narrative-one {
+  right:8%;
+  top:32%;
+}
+
+.narrative-two {
+  left:var(--pad);
+  bottom:22%;
+}
+
+.logo-scene {
+  z-index:2;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--ink);
+  opacity:0;
+  pointer-events:none;
+}
+
+.logo-scene canvas {
+  width:min(76vw,720px);
+  height:min(76vw,720px);
+  height:min(66svh,720px);
+  width:min(66svh,720px);
+  display:block;
+  transform:translateY(-4vh);
+}
+
+.logo-label {
+  position:absolute;
+  bottom:8%;
+  left:var(--pad);
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.logo-label span:first-child {
+  font-size:37px;
+  letter-spacing:-.08em;
+  font-weight:800;
+}
+
+.logo-label span:last-child {
+  font-size:16px;
+}
+
+.logo-index {
+  position:absolute;
+  bottom:8%;
+  right:var(--pad);
+  font:11px ui-monospace,monospace;
+  letter-spacing:.09em;
+}
+
+.intro-indicator {
+  position:absolute;
+  z-index:5;
+  top:50%;
+  right:2vw;
+  display:flex;
+  gap:8px;
+  align-items:center;
+  writing-mode:vertical-rl;
+  font:10px ui-monospace,monospace;
+  letter-spacing:.12em;
+  opacity:.75;
+}
+
+.indicator-line {
+  height:38px;
+  width:1px;
+  background:currentColor;
+}
+
+.intro-sticky.on-paper .intro-indicator {
+  color:var(--ink);
+}
+
+/* Relief sequence: keep the architecture in a dark cinematic space. */
+.intro-sticky {
+  background:#090b0a;
+}
+
+.narrative {
+  max-width:min(45vw,620px);
+  font-size:clamp(30px,3.5vw,62px);
+  line-height:1.08;
+  text-shadow:0 1px 18px #090b0acc;
+}
+
+.narrative-one {
+  right:var(--pad);
+  top:34%;
+}
+
+.narrative-two {
+  left:var(--pad);
+  bottom:22%;
+}

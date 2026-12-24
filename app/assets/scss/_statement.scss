@@ -1,0 +1,38 @@
+.statement {
+  height:95svh;
+  min-height:580px;
+  position:relative;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+}
+
+.statement-photo {
+  position:absolute;
+  inset:-5%;
+  background:url('/core.png') center/cover;
+  transform:scale(1.04);
+}
+
+.statement-shade {
+  position:absolute;
+  inset:0;
+  background:linear-gradient(90deg,#080a09e0,transparent 90%),linear-gradient(0deg,#080a0960,transparent);
+}
+
+.statement-content {
+  position:relative;
+  z-index:1;
+  padding:var(--pad);
+}
+
+.statement h2 {
+  font-size:clamp(62px,10vw,160px);
+  line-height:.91;
+  margin:50px 0 30px;
+}
+
+.statement p {
+  max-width:380px;
+  color:#dfe0d8;
+}

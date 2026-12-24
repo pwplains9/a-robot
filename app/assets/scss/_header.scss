@@ -1,0 +1,108 @@
+header {
+  height:var(--header);
+  position:fixed;
+  z-index:50;
+  inset:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 var(--pad);
+  background:rgba(13,15,14,.58);
+  border-bottom:1px solid #fff2;
+  color:#fff;
+  backdrop-filter:blur(16px);
+  transition:background .4s,color .4s,border .4s;
+}
+
+header.light {
+  background:#f5f5f1e8;
+  color:var(--ink);
+  border-color:#10121116;
+}
+
+.brand {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  letter-spacing:-.055em;
+  font-weight:800;
+  font-size:27px;
+  line-height:.9;
+}
+
+.brand-sub {
+  display:block;
+  letter-spacing:.14em;
+  font-weight:500;
+  font-size:8px;
+  margin-top:5px;
+}
+
+.symbol {
+  width:34px;
+  height:34px;
+  display:inline-block;
+  position:relative;
+  color:inherit;
+}
+
+.symbol i {
+  position:absolute;
+  inset:0;
+  background:currentColor;
+}
+
+.symbol i:nth-child(1) {
+  clip-path:polygon(4% 88%,39% 8%,53% 8%,24% 88%);
+}
+
+.symbol i:nth-child(2) {
+  clip-path:polygon(58% 8%,97% 88%,76% 88%,50% 29%);
+}
+
+.symbol i:nth-child(3) {
+  clip-path:polygon(32% 68%,66% 68%,74% 83%,25% 83%);
+}
+
+header nav {
+  display:flex;
+  gap:35px;
+  font-size:15px;
+}
+
+header nav a {
+  transition:color .2s;
+}
+
+header nav a:hover {
+  color:var(--accent);
+}
+
+.nav-contact {
+  font-size:15px;
+  display:flex;
+  align-items:center;
+  gap:15px;
+  border-bottom:1px solid currentColor;
+  padding:10px 0;
+}
+
+.tiny-point {
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--accent);
+  display:inline-block;
+  transition:transform .4s;
+}
+
+.nav-contact:hover .tiny-point,
+.contact-cta:hover .tiny-point {
+  transform:scale(1.6);
+}
+
+.menu {
+  display:none;
+  background:none;
+  border:0;
+}

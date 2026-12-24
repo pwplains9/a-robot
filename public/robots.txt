@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://axiom-robotics-lab.wryrhino16384.chatgpt.site/sitemap.xml

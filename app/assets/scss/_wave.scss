@@ -1,0 +1,68 @@
+.wave-track {
+  height:180svh;
+  background:var(--paper);
+  color:var(--ink);
+}
+
+.wave-sticky {
+  position:sticky;
+  top:0;
+  height:100svh;
+  overflow:hidden;
+  background:#f5f5f1;
+}
+
+.wave-sticky canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+
+.wave-content {
+  position:absolute;
+  z-index:2;
+  top:calc(var(--header) + 9vh);
+  left:var(--pad);
+  right:var(--pad);
+  pointer-events:none;
+}
+
+.wave-content h2 {
+  font-size:clamp(68px,10vw,165px);
+  margin:26px 0 25px;
+  letter-spacing:-.085em;
+}
+
+.wave-content h2 em {
+  color:#5e625c;
+}
+
+.wave-content p {
+  font-size:clamp(21px,3vw,43px);
+  letter-spacing:-.048em;
+  max-width:580px;
+  line-height:1.1;
+}
+
+.wave-link {
+  position:absolute;
+  right:var(--pad);
+  bottom:6%;
+  font-size:16px;
+  border-bottom:1px solid;
+  padding-bottom:5px;
+  z-index:3;
+}
+
+.wave-sticky button {
+  position:absolute;
+  z-index:3;
+  bottom:6%;
+  left:var(--pad);
+  border:1px solid #1113;
+  background:#f5f5f1ad;
+  padding:8px 13px;
+  font-size:13px;
+}

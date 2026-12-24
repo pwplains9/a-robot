@@ -1,0 +1,349 @@
+/* The CSS photograph is only a loading/reduced-motion fallback. */
+
+.intro-sticky.canvas-ready .hero-photo,
+.intro-sticky.canvas-ready .hero-shade {
+  visibility:hidden;
+}
+
+/* Motion refinements */
+
+html.smooth-active {
+  scroll-behavior:auto;
+}
+
+.architecture-frame {
+  background:radial-gradient(ellipse at 52% 46%,#343a36 0%,#1b201e 35%,#101311 74%);
+  border-color:#cbd4c12c;
+}
+
+.architecture-frame::before {
+  opacity:.2;
+  background-size:52px 52px;
+}
+
+.architecture-frame .webgl-view {
+  z-index:1;
+  cursor:grab;
+  touch-action:pan-y;
+}
+
+.architecture-frame .webgl-view:active {
+  cursor:grabbing;
+}
+
+.architecture-frame.webgl-ready #network {
+  visibility:hidden;
+}
+
+.frame-top,
+.frame-bottom {
+  z-index:2;
+  align-items:center;
+}
+
+.frame-bottom button {
+  pointer-events:auto;
+  color:#e4e5dc;
+  background:#101311aa;
+  border:1px solid #ffffff38;
+  padding:8px 11px;
+  font:inherit;
+}
+
+.frame-bottom button:hover {
+  border-color:var(--accent);
+  color:var(--accent);
+}
+
+.architecture-copy h2,
+.research-feature:not(.reverse) .research-copy h3 {
+  min-height:2em;
+}
+
+.research-img.optical {
+  --px:54%;
+  --py:48%;
+  background:#d4d6d1;
+  isolation:isolate;
+  cursor:crosshair;
+}
+
+.optical img {
+  transform:scale(1.02);
+  transition:transform .9s var(--ease),filter .7s var(--ease);
+}
+
+.optical:hover img {
+  transform:scale(1.045);
+}
+
+.optical[data-mode="1"] img {
+  filter:contrast(1.17) saturate(.75);
+  transform:scale(1.14) translate(-3%,2%);
+}
+
+.optical[data-mode="2"] img {
+  filter:contrast(.93) brightness(1.08);
+  transform:scale(1.12) translate(3%,-2%);
+}
+
+.optical-lens {
+  position:absolute;
+  inset:0;
+  background:url('/research-optics.png') center/cover;
+  transform:scale(1.45);
+  transform-origin:var(--px) var(--py);
+  clip-path:circle(0 at var(--px) var(--py));
+  transition:clip-path .35s,opacity .3s;
+  opacity:0;
+  pointer-events:none;
+}
+
+.optical.inspect .optical-lens {
+  clip-path:circle(clamp(38px,6.9vw,103px) at var(--px) var(--py));
+  opacity:1;
+}
+
+.optical-reticle {
+  position:absolute;
+  left:var(--px);
+  top:var(--py);
+  width:clamp(110px,20vw,300px);
+  aspect-ratio:1;
+  border:1px solid #fff9;
+  border-radius:50%;
+  transform:translate(-50%,-50%) scale(.65);
+  opacity:0;
+  transition:opacity .25s,transform .3s;
+  pointer-events:none;
+  box-shadow:0 0 0 1px #20272255;
+}
+
+.optical.inspect .optical-reticle {
+  opacity:1;
+  transform:translate(-50%,-50%) scale(1);
+}
+
+.optical #optical-caption {
+  background:#151916b8;
+  color:#fff;
+  bottom:18px;
+  left:18px;
+  padding:8px 10px;
+  z-index:2;
+}
+
+.optical-control {
+  position:absolute;
+  right:18px;
+  bottom:18px;
+  z-index:2;
+  background:#efefeb;
+  color:#171917;
+  border:0;
+  font:inherit;
+  font-size:13px;
+  padding:12px 14px;
+  display:flex;
+  align-items:center;
+  gap:18px;
+}
+
+.optical-control span {
+  font-size:18px;
+  position:static;
+  color:inherit;
+}
+
+.research-controls {
+  display:flex;
+  flex-direction:column;
+  margin-top:30px;
+  border-top:1px solid #15191730;
+}
+
+.research-controls button {
+  font:inherit;
+  text-align:left;
+  display:flex;
+  justify-content:space-between;
+  padding:13px 0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid #15191730;
+  color:#555a53;
+}
+
+.research-controls button::after {
+  content:'+';
+  font-size:18px;
+}
+
+.research-controls button[aria-pressed="true"] {
+  color:#151917;
+  font-weight:600;
+}
+
+.research-controls button[aria-pressed="true"]::after {
+  content:'−';
+  color:var(--accent);
+}
+
+.statement {
+  --px:72%;
+  --py:48%;
+  isolation:isolate;
+}
+
+.statement-signal {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  opacity:0;
+  background:radial-gradient(circle at var(--px) var(--py),#e2603670,transparent 29%),repeating-linear-gradient(0deg,#fff2 0 1px,transparent 1px 6px);
+  mask-image:radial-gradient(circle at var(--px) var(--py),#000 0%,#000a 13%,transparent 32%);
+  mix-blend-mode:screen;
+  transition:opacity .55s;
+}
+
+.statement:hover .statement-signal,
+.statement.signal-active .statement-signal {
+  opacity:1;
+}
+
+.statement.signal-active .statement-photo {
+  filter:contrast(1.25) brightness(1.15);
+}
+
+.statement-photo {
+  transition:filter .7s;
+}
+
+.statement-content {
+  z-index:2;
+}
+
+.signal-toggle {
+  background:#ffffff10;
+  color:#fff;
+  border:1px solid #fff7;
+  padding:13px 19px;
+  margin-top:30px;
+  display:inline-flex;
+  gap:14px;
+  align-items:center;
+  font:inherit;
+}
+
+.signal-toggle:hover,
+.signal-toggle[aria-pressed=true] {
+  border-color:var(--accent);
+  background:#e2603625;
+}
+
+.signal-icon {
+  width:9px;
+  height:9px;
+  border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 0 4px #e2603620;
+}
+
+.signal-toggle[aria-pressed=true] .signal-icon {
+  animation:signalPulse 1.8s infinite;
+}
+
+.statement-note {
+  position:absolute;
+  bottom:5vh;
+  right:var(--pad);
+  font:12px ui-monospace,monospace;
+  color:#fff9;
+}
+
+.symbol {
+  perspective:180px;
+}
+
+.symbol i {
+  transition:transform .55s cubic-bezier(.2,.7,.2,1),opacity .55s;
+}
+
+.brand:hover .symbol i:nth-child(1) {
+  transform:translate(-3px,1px) rotate(-7deg);
+}
+
+.brand:hover .symbol i:nth-child(2) {
+  transform:translate(3px,1px) rotate(7deg);
+}
+
+.brand:hover .symbol i:nth-child(3) {
+  transform:translate(0,-3px);
+  opacity:.7;
+}
+
+@keyframes signalPulse {
+  0%,100% {
+    box-shadow:0 0 0 4px #e2603620;
+  }
+  50% {
+    box-shadow:0 0 0 12px #e2603600;
+  }
+}
+
+@media(max-width:600px) {
+  .architecture-copy h2,
+  .research-copy h3 {
+    min-height:0;
+  }
+
+  .frame-bottom {
+    gap:8px;
+  }
+
+  .statement-note {
+    display:none;
+  }
+
+  .optical #optical-caption {
+    font-size:10px;
+    left:8px;
+    bottom:8px;
+  }
+
+  .optical-control {
+    right:8px;
+    bottom:8px;
+    padding:9px 10px;
+    font-size:11px;
+  }
+
+  .research-controls {
+    margin-top:20px;
+  }
+
+  .statement {
+    min-height:580px;
+  }
+
+  .statement-content {
+    padding-top:60px;
+  }
+
+  .signal-toggle {
+    margin-top:20px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .symbol i,
+  .optical img,
+  .optical-lens,
+  .statement-signal {
+    transition:none;
+  }
+
+  .signal-toggle[aria-pressed=true] .signal-icon {
+    animation:none;
+  }
+}

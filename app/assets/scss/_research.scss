@@ -1,0 +1,112 @@
+.research h2,
+.direction-head h2 {
+  font-size:clamp(55px,8vw,135px);
+  margin:44px 0 90px;
+}
+
+.research-feature {
+  display:grid;
+  grid-template-columns:1.7fr 1fr;
+  gap:8vw;
+  align-items:center;
+  margin-bottom:100px;
+}
+
+.research-feature:last-child {
+  margin-bottom:0;
+}
+
+.research-img {
+  position:relative;
+  aspect-ratio:1.45;
+  overflow:hidden;
+  background:#171917;
+}
+
+.research-img img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+  transform:scale(1.03);
+  transition:transform 1.2s var(--ease);
+}
+
+.research-img:hover img {
+  transform:scale(1.1);
+}
+
+.research-img span {
+  position:absolute;
+  bottom:16px;
+  left:20px;
+  color:white;
+  font-size:12px;
+}
+
+.research-copy h3 {
+  font-size:clamp(35px,4.4vw,70px);
+  margin-bottom:24px;
+  line-height:1;
+}
+
+.research-copy p {
+  max-width:360px;
+  color:#53564e;
+}
+
+.topic-list {
+  margin-top:28px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  font-size:13px;
+  color:#555;
+}
+
+.topic-list span+span:before {
+  content:"·";
+  margin-right:12px;
+  color:var(--accent);
+}
+
+.reverse {
+  grid-template-columns:1fr 1.7fr;
+}
+
+.reverse .identity-card {
+  grid-column:2;
+  grid-row:1;
+}
+
+.reverse .research-copy {
+  grid-column:1;
+  grid-row:1;
+}
+
+.identity-card {
+  aspect-ratio:1.45;
+  position:relative;
+  overflow:hidden;
+  border:1px solid #10121118;
+  background:#e9eae5;
+  perspective:700px;
+}
+
+.identity-card canvas {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+}
+
+.identity-caption {
+  position:absolute;
+  left:20px;
+  right:20px;
+  bottom:18px;
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+  font:11px ui-monospace,monospace;
+}
